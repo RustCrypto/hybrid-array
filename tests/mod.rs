@@ -422,6 +422,45 @@ fn try_from_fn() {
 }
 
 #[test]
+#[cfg(not(panic = "abort"))]
+#[allow(clippy::std_instead_of_core)]
+fn try_from_fn_drops_remaining_when_destructor_panics() {
+    use core::cell::Cell;
+    use std::panic::{AssertUnwindSafe, catch_unwind};
+
+    struct DropOnUnwind<'a> {
+        dropped: &'a Cell<usize>,
+        _payload: Box<usize>,
+        panic_on_drop: bool,
+    }
+
+    impl Drop for DropOnUnwind<'_> {
+        fn drop(&mut self) {
+            self.dropped.set(self.dropped.get().saturating_add(1));
+            assert!(!self.panic_on_drop, "destructor panic");
+        }
+    }
+
+    let dropped = Cell::new(0);
+    let result = catch_unwind(AssertUnwindSafe(|| {
+        Array::<DropOnUnwind<'_>, U4>::try_from_fn(|i| {
+            if i == 3 {
+                Err("stop")
+            } else {
+                Ok(DropOnUnwind {
+                    dropped: &dropped,
+                    _payload: Box::new(i),
+                    panic_on_drop: i == 0,
+                })
+            }
+        })
+    }));
+
+    assert!(result.is_err());
+    assert_eq!(dropped.get(), 3);
+}
+
+#[test]
 fn from_iterator_correct_size() {
     let array: Array<u8, U6> = EXAMPLE_SLICE.iter().copied().collect();
     assert_eq!(array.as_slice(), EXAMPLE_SLICE);
