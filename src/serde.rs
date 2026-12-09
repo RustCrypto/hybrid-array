@@ -90,4 +90,9 @@ mod tests {
         let deserialized: A = serde_json::from_str(&s).unwrap();
         assert_eq!(example, deserialized);
     }
+
+    #[test]
+    fn too_short() {
+        assert!(serde_json::from_str::<A>("[1, 2]").is_err());
+    }
 }

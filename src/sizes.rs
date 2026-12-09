@@ -860,9 +860,12 @@ mod extra_sizes {
     pub type U1665 = uint!(1 0 0 0 0 0 0 1 0 1 1);
 
     // LMS sizes
+    pub type U652 = uint!(0 0 1 1 0 0 0 1 0 1);
     pub type U2047 = uint!(1 1 1 1 1 1 1 1 1 1 1);
     pub type U2180 = uint!(0 0 1 0 0 0 0 1 0 0 0 1);
+    pub type U2452 = uint!(0 0 1 0 1 0 0 1 1 0 0 1);
     pub type U4292 = uint!(0 0 1 0 0 0 1 1 0 0 0 0 1);
+    pub type U4828 = uint!(0 0 1 1 1 0 1 1 0 1 0 0 1);
     pub type U8516 = uint!(0 0 1 0 0 0 1 0 1 0 0 0 0 1);
 
     // FrodoKEM640 sizes
@@ -1150,9 +1153,12 @@ mod extra_sizes {
     // LMS sizes
     impl_array_sizes! {
         lms,
+        652 => U652,
         2047 => U2047,
         2180 => U2180,
+        2452 => U2452,
         4292 => U4292,
+        4828 => U4828,
         8516 => U8516,
     }
 
