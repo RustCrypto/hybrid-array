@@ -94,13 +94,14 @@ impl<T> Drop for Guard<'_, T> {
     fn drop(&mut self) {
         debug_assert!(self.initialized <= self.array_mut.len());
 
-        // SAFETY: the loop only iterates over initialized items
+        // SAFETY: `0..self.initialized` contains only initialized elements of `T`.
+        // Dropping via `*mut [T]` ensures remaining initialized elements are still
+        // dropped if an element's destructor panics while unwinding.
         unsafe {
-            let p: *mut T = self.array_mut.as_mut_ptr().cast();
-
-            for i in 0..self.initialized {
-                ptr::drop_in_place(p.add(i));
-            }
+            ptr::drop_in_place(ptr::slice_from_raw_parts_mut(
+                self.array_mut.as_mut_ptr().cast::<T>(),
+                self.initialized,
+            ));
         }
     }
 }
