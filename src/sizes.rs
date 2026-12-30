@@ -1252,4 +1252,19 @@ mod extra_sizes {
         1047319 => U1047319,
         1357824 => U1357824,
     }
+
+    // BIKE sizes
+    pub type U641 = uint!(1 0 0 0 0 0 0 1 0 1);
+    pub type U771 = uint!(1 1 0 0 0 0 0 0 1 1);
+    pub type U1281 = uint!(1 0 0 0 0 0 0 0 1 0 1);
+    pub type U1542 = uint!(0 1 1 0 0 0 0 0 0 1 1);
+    pub type U2561 = uint!(1 0 0 0 0 0 0 0 0 1 0 1);
+    impl_array_sizes! {
+        bike,
+        641 => U641,
+        771 => U771,
+        1281 => U1281,
+        1542 => U1542,
+        2561 => U2561,
+    }
 }
